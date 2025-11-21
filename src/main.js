@@ -4,6 +4,7 @@ config();
 
 import { connectDB } from './config/db.js';
 import carsRouter from './router/cars.route.js';
+import errorHandle from './utils/error-handle.js';
 
 const app = express();
 const PORT = +process.env.PORT;
@@ -13,6 +14,8 @@ app.use(express.json());
 await connectDB();
 
 app.use('/cars', carsRouter);
+
+app.use(errorHandle);
 
 app.listen(PORT, () => console.log('server running on port', PORT));
 
